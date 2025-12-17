@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "chrome",
+      "request": "launch",
+      "name": "Launch Chrome Extension",
+      "url": "chrome://extensions/",
+      "runtimeArgs": [
+        "--load-extension=${workspaceFolder}",
+        "--auto-open-devtools-for-tabs"
+      ],
+      "webRoot": "${workspaceFolder}"
+    },
+    {
+      "type": "chrome",
+      "request": "attach",
+      "name": "Attach to Chrome",
+      "port": 9222,
+      "webRoot": "${workspaceFolder}"
+    }
+  ]
+}
