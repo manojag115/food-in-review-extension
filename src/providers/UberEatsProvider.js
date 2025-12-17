@@ -127,8 +127,13 @@ class UberEatsProvider extends BaseProvider {
    */
   parsePrice(priceStr) {
     if (!priceStr) return 0;
-    const match = priceStr.match(/[\d,]+\.?\d*/);
-    return match ? parseFloat(match[0].replace(/,/g, '')) : 0;
+    // Match common currency formats: $12.34, 12.34, 1,234.56
+    // Remove currency symbols first
+    const cleaned = priceStr.replace(/[^\d.,]/g, '');
+    // Replace comma thousand separators with nothing, keep decimal point
+    const normalized = cleaned.replace(/,(\d{3})/g, '$1');
+    const match = normalized.match(/\d+(?:\.\d{1,2})?/);
+    return match ? parseFloat(match[0]) : 0;
   }
 
   /**

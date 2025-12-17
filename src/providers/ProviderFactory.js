@@ -4,6 +4,8 @@
  */
 class ProviderFactory {
   constructor() {
+    // Initialize all providers upfront since they are lightweight
+    // and we need to check isSupported() on each page load
     this.providers = [
       new DoorDashProvider(),
       new UberEatsProvider()

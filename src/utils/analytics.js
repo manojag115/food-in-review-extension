@@ -3,6 +3,12 @@
  * Analyzes order data to provide insights and statistics
  */
 class AnalyticsEngine {
+  // Constants for health score calculation
+  static BASELINE_ORDER_VALUE = 25; // Target average order value for health score
+  static MAX_DIVERSITY_SCORE = 40;
+  static MAX_FREQUENCY_SCORE = 40;
+  static MAX_VALUE_SCORE = 20;
+
   constructor(orders = []) {
     this.orders = orders;
   }
@@ -101,7 +107,7 @@ class AnalyticsEngine {
     // 3. Average order value (lower = healthier, suggests simpler meals)
     
     const cuisines = new Set(this.orders.map(o => o.cuisine));
-    const diversityScore = Math.min((cuisines.size / 10) * 100, 40); // Max 40 points
+    const diversityScore = Math.min((cuisines.size / 10) * 100, AnalyticsEngine.MAX_DIVERSITY_SCORE);
     
     // Calculate days with orders
     const dates = this.orders.map(o => o.date.toDateString());
@@ -109,11 +115,14 @@ class AnalyticsEngine {
     const totalDays = Math.max(1, this.getDaysSinceFirstOrder());
     const orderingFrequency = uniqueDates / totalDays; // 0 to 1 (0 = never, 1 = every day)
     // Lower frequency is better for health (max 40 points when frequency is 0)
-    const frequencyScore = Math.max(0, Math.min(40, 40 * (1 - orderingFrequency * 2))); // Scales down as frequency increases
+    // Gradually decreases as frequency increases
+    const frequencyScore = AnalyticsEngine.MAX_FREQUENCY_SCORE * Math.max(0, 1 - orderingFrequency);
     
     // Average order value score (lower is better, suggests simpler meals)
     const avgValue = this.getAverageOrderValue();
-    const valueScore = Math.max(0, 20 - (avgValue / 50 * 20)); // Max 20 points
+    // Score decreases as average order value exceeds baseline
+    const valueRatio = avgValue / AnalyticsEngine.BASELINE_ORDER_VALUE;
+    const valueScore = AnalyticsEngine.MAX_VALUE_SCORE * Math.max(0, 1 - (valueRatio - 1));
     
     return Math.round(diversityScore + frequencyScore + valueScore);
   }
