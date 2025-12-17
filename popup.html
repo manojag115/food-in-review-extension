@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Order Analyzer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🍽️ Food Order Analyzer</h1>
+      <p class="subtitle">Your food delivery insights at a glance</p>
+    </header>
+
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+      <p>Loading your data...</p>
+    </div>
+
+    <div id="content" class="content" style="display: none;">
+      <!-- Summary Cards -->
+      <div class="summary-cards">
+        <div class="card">
+          <div class="card-icon">💰</div>
+          <div class="card-content">
+            <div class="card-label">Total Spent</div>
+            <div class="card-value" id="totalSpent">$0.00</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📦</div>
+          <div class="card-content">
+            <div class="card-label">Total Orders</div>
+            <div class="card-value" id="totalOrders">0</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📊</div>
+          <div class="card-content">
+            <div class="card-label">Avg Order</div>
+            <div class="card-value" id="avgOrder">$0.00</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">❤️</div>
+          <div class="card-content">
+            <div class="card-label">Health Score</div>
+            <div class="card-value" id="healthScore">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Eating Habits -->
+      <section class="section">
+        <h2>📈 Eating Habits</h2>
+        <div class="stats-grid">
+          <div class="stat">
+            <span class="stat-label">Orders per Week:</span>
+            <span class="stat-value" id="ordersPerWeek">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Most Active Day:</span>
+            <span class="stat-value" id="mostActiveDay">N/A</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Favorite Restaurants -->
+      <section class="section">
+        <h2>🏆 Favorite Restaurants</h2>
+        <div id="favoriteRestaurants" class="list"></div>
+      </section>
+
+      <!-- Favorite Cuisines -->
+      <section class="section">
+        <h2>🌍 Favorite Cuisines</h2>
+        <div id="favoriteCuisines" class="list"></div>
+      </section>
+
+      <!-- Actions -->
+      <div class="actions">
+        <button id="refreshBtn" class="btn btn-primary">🔄 Refresh Data</button>
+        <button id="clearBtn" class="btn btn-secondary">🗑️ Clear Data</button>
+      </div>
+    </div>
+
+    <div id="empty" class="empty" style="display: none;">
+      <div class="empty-icon">📭</div>
+      <h2>No Orders Yet</h2>
+      <p>Navigate to your DoorDash or Uber Eats order history to start analyzing!</p>
+      <div class="supported-sites">
+        <h3>Supported Sites:</h3>
+        <ul>
+          <li>🟢 DoorDash (www.doordash.com/orders)</li>
+          <li>🟢 Uber Eats (www.ubereats.com/orders)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="src/utils/analytics.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
