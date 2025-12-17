@@ -21,7 +21,14 @@
         "https://www.doordash.com/orders/*",
         "https://www.ubereats.com/orders/*"
       ],
-      "js": ["content.js"],
+      "js": [
+        "src/providers/BaseProvider.js",
+        "src/providers/DoorDashProvider.js",
+        "src/providers/UberEatsProvider.js",
+        "src/providers/ProviderFactory.js",
+        "src/utils/storage.js",
+        "content.js"
+      ],
       "run_at": "document_idle"
     }
   ],

@@ -3,15 +3,6 @@
  * Runs on food delivery order history pages to scrape order data
  */
 
-// Load required scripts
-const scripts = [
-  'src/providers/BaseProvider.js',
-  'src/providers/DoorDashProvider.js',
-  'src/providers/UberEatsProvider.js',
-  'src/providers/ProviderFactory.js',
-  'src/utils/storage.js'
-];
-
 // Create a status indicator
 function createStatusIndicator() {
   const indicator = document.createElement('div');

@@ -107,7 +107,9 @@ class AnalyticsEngine {
     const dates = this.orders.map(o => o.date.toDateString());
     const uniqueDates = new Set(dates).size;
     const totalDays = Math.max(1, this.getDaysSinceFirstOrder());
-    const frequencyScore = Math.max(0, 40 - (uniqueDates / totalDays * 100)); // Max 40 points, lower frequency is better
+    const orderingFrequency = uniqueDates / totalDays; // 0 to 1 (0 = never, 1 = every day)
+    // Lower frequency is better for health (max 40 points when frequency is 0)
+    const frequencyScore = Math.max(0, Math.min(40, 40 * (1 - orderingFrequency * 2))); // Scales down as frequency increases
     
     // Average order value score (lower is better, suggests simpler meals)
     const avgValue = this.getAverageOrderValue();

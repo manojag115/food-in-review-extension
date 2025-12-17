@@ -90,8 +90,14 @@ class DoorDashProvider extends BaseProvider {
     // Try to determine cuisine from restaurant name or items
     const cuisine = this.determineCuisine(restaurant, items);
 
+    // Create unique ID using restaurant, date, and random component
+    const dateStr = orderDate.getTime();
+    const restaurantHash = restaurant.toLowerCase().replace(/\s/g, '-');
+    const randomComponent = Math.floor(Math.random() * 1000000);
+    const id = `doordash-${restaurantHash}-${dateStr}-${randomComponent}`;
+
     return {
-      id: `doordash-${Date.now()}-${Math.random()}`,
+      id: id,
       date: orderDate,
       restaurant: restaurant,
       cuisine: cuisine,
