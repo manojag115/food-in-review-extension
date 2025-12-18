@@ -289,8 +289,28 @@ class DoorDashProvider extends BaseProvider {
   parseDate(dateStr) {
     // Handle various date formats
     const cleanStr = dateStr.replace(/[,]/g, '');
-    const date = new Date(cleanStr);
-    return isNaN(date.getTime()) ? new Date() : date;
+    let date = new Date(cleanStr);
+    
+    // If date is invalid or year is missing, try to infer current year
+    if (isNaN(date.getTime())) {
+      // Try adding current year to the date string
+      const currentYear = new Date().getFullYear();
+      date = new Date(`${cleanStr} ${currentYear}`);
+    }
+    
+    // If still invalid, return current date
+    if (isNaN(date.getTime())) {
+      return new Date();
+    }
+    
+    // Check if parsed year is 2001 or 1970 (common defaults when year is missing)
+    // This often happens when parsing dates like "December 15"
+    if (date.getFullYear() === 2001 || date.getFullYear() === 1970) {
+      const currentYear = new Date().getFullYear();
+      date.setFullYear(currentYear);
+    }
+    
+    return date;
   }
 
   /**

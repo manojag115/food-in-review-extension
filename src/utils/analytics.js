@@ -97,6 +97,7 @@ class AnalyticsEngine {
    * Calculate health score (0-100)
    * Based on cuisine diversity and order frequency
    * @returns {number} Health score
+   * @deprecated Use getAIHealthInsights() for AI-powered analysis
    */
   getHealthScore() {
     if (this.orders.length === 0) return 0;
@@ -125,6 +126,58 @@ class AnalyticsEngine {
     const valueScore = AnalyticsEngine.MAX_VALUE_SCORE * Math.max(0, 1 - (valueRatio - 1));
     
     return Math.round(diversityScore + frequencyScore + valueScore);
+  }
+
+  /**
+   * Get AI-powered health insights
+   * @returns {Promise<Object>} Health insights including score, concerns, and recommendations
+   */
+  async getAIHealthInsights() {
+    // Try to use AI-enhanced analyzer if available
+    try {
+      if (typeof window !== 'undefined' && window.AIHealthAnalyzer) {
+        const aiAnalyzer = new window.AIHealthAnalyzer();
+        return await aiAnalyzer.analyzeOrders(this.orders);
+      } else if (typeof window !== 'undefined' && window.healthAnalyzer) {
+        // Fallback to static analyzer
+        return await window.healthAnalyzer.analyzeOrders(this.orders);
+      } else {
+        throw new Error('Health analyzer not loaded');
+      }
+    } catch (error) {
+      console.error('Error getting AI health insights, falling back to static analysis:', error);
+      // Fallback to static analysis
+      const healthScore = this.getHealthScore();
+      
+      const cuisines = new Set(this.orders.map(o => o.cuisine));
+      const avgValue = this.getAverageOrderValue();
+      const habits = this.getEatingHabits();
+      
+      const concerns = [];
+      const recommendations = [];
+      
+      if (parseFloat(habits.ordersPerWeek) > 3.5) {
+        concerns.push('High ordering frequency - consider cooking at home more');
+        recommendations.push('Reduce ordering frequency to 2-3 times per week');
+      }
+      if (cuisines.size < 3) {
+        concerns.push('Limited cuisine diversity - try new types of food');
+        recommendations.push('Explore new cuisines for better nutritional variety');
+      }
+      if (avgValue > 30) {
+        concerns.push('High average order value - consider simpler meals');
+        recommendations.push('Balance indulgent meals with healthier options');
+      }
+      
+      return {
+        healthScore,
+        scoreExplanation: `Score based on cuisine diversity (${cuisines.size} types), ordering frequency (${habits.ordersPerWeek} orders/week), and average order value ($${avgValue.toFixed(2)})`,
+        concerns: concerns.length > 0 ? concerns : ['Your ordering habits look reasonable!'],
+        recommendations: recommendations.length > 0 ? recommendations : ['Keep up the good work!'],
+        generatedAt: new Date().toISOString(),
+        fallback: true
+      };
+    }
   }
 
   /**

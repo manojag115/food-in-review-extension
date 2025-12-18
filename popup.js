@@ -9,6 +9,7 @@ let totalSpentEl, totalOrdersEl, avgOrderEl, healthScoreEl;
 let ordersPerWeekEl, mostActiveDayEl;
 let favoriteRestaurantsEl, favoriteCuisinesEl;
 let refreshBtn, clearBtn;
+let aiInsightsSection, scoreExplanationEl, concernsSection, concernsListEl, recommendationsSection, recommendationsListEl;
 
 // Initialize
 document.addEventListener('DOMContentLoaded', async () => {
@@ -36,6 +37,13 @@ function initElements() {
   
   refreshBtn = document.getElementById('refreshBtn');
   clearBtn = document.getElementById('clearBtn');
+  
+  aiInsightsSection = document.getElementById('aiInsightsSection');
+  scoreExplanationEl = document.getElementById('scoreExplanation');
+  concernsSection = document.getElementById('concernsSection');
+  concernsListEl = document.getElementById('concernsList');
+  recommendationsSection = document.getElementById('recommendationsSection');
+  recommendationsListEl = document.getElementById('recommendationsList');
 }
 
 // Initialize event listeners
@@ -76,6 +84,16 @@ async function loadData() {
     totalOrdersEl.textContent = analytics.getTotalOrders();
     avgOrderEl.textContent = `$${analytics.getAverageOrderValue().toFixed(2)}`;
     healthScoreEl.textContent = analytics.getHealthScore();
+    
+    // Get AI health insights in background (don't block UI)
+    analytics.getAIHealthInsights().then(insights => {
+      console.log('AI Health Insights:', insights);
+      if (insights) {
+        displayAIInsights(insights);
+      }
+    }).catch(error => {
+      console.error('Error getting AI insights:', error);
+    });
     
     // Update eating habits
     const habits = analytics.getEatingHabits();
@@ -119,6 +137,52 @@ function clearData() {
       resolve();
     });
   });
+}
+
+// Display AI health insights
+function displayAIInsights(insights) {
+  // Update health score
+  if (insights.healthScore !== undefined) {
+    healthScoreEl.textContent = insights.healthScore;
+  }
+  
+  // Show score explanation
+  if (insights.scoreExplanation) {
+    scoreExplanationEl.textContent = insights.scoreExplanation;
+  }
+
+  if (insights.metrics) {
+    ordersPerWeekEl.textContent = insights.metrics.ordersPerWeek;
+  }
+  
+  // Display concerns
+  if (insights.concerns && insights.concerns.length > 0) {
+    concernsListEl.innerHTML = '';
+    insights.concerns.forEach(concern => {
+      const li = document.createElement('li');
+      li.textContent = concern;
+      concernsListEl.appendChild(li);
+    });
+    concernsSection.style.display = 'block';
+  } else {
+    concernsSection.style.display = 'none';
+  }
+  
+  // Display recommendations
+  if (insights.recommendations && insights.recommendations.length > 0) {
+    recommendationsListEl.innerHTML = '';
+    insights.recommendations.forEach(recommendation => {
+      const li = document.createElement('li');
+      li.textContent = recommendation;
+      recommendationsListEl.appendChild(li);
+    });
+    recommendationsSection.style.display = 'block';
+  } else {
+    recommendationsSection.style.display = 'none';
+  }
+  
+  // Show the AI insights section
+  aiInsightsSection.style.display = 'block';
 }
 
 // Render a list of items

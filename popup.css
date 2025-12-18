@@ -253,3 +253,58 @@ header h1 {
   font-size: 13px;
   color: #666;
 }
+
+/* AI Insights Section */
+.ai-insights {
+  background: #f8f9ff;
+  border: 1px solid #e0e4ff;
+  border-radius: 8px;
+  padding: 15px;
+}
+
+.insight-explanation {
+  color: #333;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  padding: 10px;
+  background: white;
+  border-radius: 6px;
+  border-left: 4px solid #667eea;
+}
+
+.insight-section {
+  margin-top: 15px;
+}
+
+.insight-section h3 {
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.insight-section ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.insight-section li {
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  background: white;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #555;
+  border-left: 3px solid #667eea;
+}
+
+#concernsList li {
+  border-left-color: #f59e0b;
+}
+
+#recommendationsList li {
+  border-left-color: #10b981;
+}
+

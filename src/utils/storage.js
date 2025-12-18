@@ -10,7 +10,13 @@ class StorageManager {
    */
   static async saveOrders(orders) {
     return new Promise((resolve, reject) => {
-      chrome.storage.local.set({ orders: orders }, () => {
+      // Convert Date objects to ISO strings for proper serialization
+      const ordersToSave = orders.map(order => ({
+        ...order,
+        date: order.date instanceof Date ? order.date.toISOString() : order.date
+      }));
+      
+      chrome.storage.local.set({ orders: ordersToSave }, () => {
         if (chrome.runtime.lastError) {
           reject(chrome.runtime.lastError);
         } else {

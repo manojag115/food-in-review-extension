@@ -54,6 +54,24 @@
         </div>
       </div>
 
+      <!-- AI Health Insights -->
+      <section class="section" id="aiInsightsSection" style="display: none;">
+        <h2>🤖 AI Health Insights</h2>
+        <div class="ai-insights">
+          <div class="insight-explanation" id="scoreExplanation"></div>
+          
+          <div class="insight-section" id="concernsSection" style="display: none;">
+            <h3>⚠️ Concerns</h3>
+            <ul id="concernsList"></ul>
+          </div>
+          
+          <div class="insight-section" id="recommendationsSection" style="display: none;">
+            <h3>💡 Recommendations</h3>
+            <ul id="recommendationsList"></ul>
+          </div>
+        </div>
+      </section>
+
       <!-- Eating Habits -->
       <section class="section">
         <h2>📈 Eating Habits</h2>
@@ -102,7 +120,9 @@
     </div>
   </div>
 
+  <script src="src/utils/healthAnalyzer.js"></script>
   <script src="src/utils/analytics.js"></script>
+  <script src="dist/healthAnalyzer-ai.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>
