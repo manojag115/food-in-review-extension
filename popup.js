@@ -37,6 +37,7 @@ function initElements() {
   
   refreshBtn = document.getElementById('refreshBtn');
   clearBtn = document.getElementById('clearBtn');
+  const settingsBtn = document.getElementById('settingsBtn');
   
   aiInsightsSection = document.getElementById('aiInsightsSection');
   scoreExplanationEl = document.getElementById('scoreExplanation');
@@ -61,6 +62,11 @@ function initEventListeners() {
       await clearData();
       await loadData();
     }
+  });
+  
+  const settingsBtn = document.getElementById('settingsBtn');
+  settingsBtn.addEventListener('click', () => {
+    chrome.tabs.create({ url: chrome.runtime.getURL('settings.html') });
   });
 }
 

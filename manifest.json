@@ -15,7 +15,8 @@
     "https://www.doordash.com/*",
     "https://www.ubereats.com/*",
     "https://cdn.jsdelivr.net/*",
-    "https://huggingface.co/*"
+    "https://huggingface.co/*",
+    "https://generativelanguage.googleapis.com/*"
   ],
   "background": {
     "service_worker": "background.js"

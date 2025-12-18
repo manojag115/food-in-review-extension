@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - Food Order Analyzer</title>
+  <link rel="stylesheet" href="popup.css">
+  <style>
+    .settings-container {
+      padding: 20px;
+      max-width: 500px;
+    }
+
+    .setting-section {
+      margin-bottom: 30px;
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 8px;
+    }
+
+    .setting-section h2 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .setting-section p {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .setting-input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: monospace;
+      margin-bottom: 10px;
+    }
+
+    .setting-input:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .privacy-notice {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 6px;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+
+    .privacy-notice h3 {
+      font-size: 14px;
+      color: #856404;
+      margin-bottom: 8px;
+    }
+
+    .privacy-notice p {
+      font-size: 12px;
+      color: #856404;
+      margin: 0;
+    }
+
+    .ai-status {
+      padding: 10px 15px;
+      border-radius: 6px;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .ai-status.openai {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .ai-status.local {
+      background: #d1ecf1;
+      color: #0c5460;
+      border: 1px solid #bee5eb;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+      background: #e0e0e0;
+      color: #333;
+    }
+
+    .btn-secondary:hover {
+      background: #d0d0d0;
+    }
+
+    .link {
+      color: #667eea;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>⚙️ Settings</h1>
+      <p class="subtitle">Configure your AI analysis preferences</p>
+    </header>
+
+    <div class="settings-container">
+      <div class="setting-section">
+        <h2>🤖 AI Provider</h2>
+        
+        <div class="privacy-notice">
+          <h3>⚠️ Privacy Notice</h3>
+          <p>
+            <strong>Default (Local AI):</strong> All analysis runs in your browser. No data leaves your device.<br>
+            <strong>Gemini:</strong> Your order data will be sent to Google's servers for analysis. 
+            Better insights, free tier available, but shares data externally.
+          </p>
+        </div>
+
+        <p>
+          <strong>Optional:</strong> Enter your Gemini API key to use Google's Gemini Pro for higher quality insights.
+          Leave empty to use the free local AI model (FLAN-T5-base).
+        </p>
+
+        <input 
+          type="password" 
+          id="apiKey" 
+          class="setting-input" 
+          placeholder="AIza..." 
+          autocomplete="off"
+        >
+
+        <p style="font-size: 12px; color: #999;">
+          Don't have an API key? 
+          <a href="https://makersuite.google.com/app/apikey" target="_blank" class="link">
+            Get one from Google AI Studio
+          </a>
+          (free tier available)
+        </p>
+
+        <div id="aiStatus" class="ai-status local">
+          Currently using: <strong>Local AI (Free)</strong>
+        </div>
+
+        <div class="btn-group">
+          <button id="saveBtn" class="btn btn-primary">💾 Save Settings</button>
+          <button id="clearBtn" class="btn btn-secondary">🗑️ Clear Key</button>
+        </div>
+      </div>
+
+      <div class="setting-section">
+        <h2>ℹ️ About AI Models</h2>
+        <p>
+          <strong>Local AI (FLAN-T5-base):</strong><br>
+          • Free to use<br>
+          • 100% private (runs in browser)<br>
+          • Good quality insights<br>
+          • ~250MB download on first use
+        </p>
+        <p>
+          <strong>Gemini (Gemini Pro):</strong><br>
+          • Free tier available (60 requests/min)<br>
+          • Sends data to Google<br>
+          • Excellent quality insights<br>
+          • Faster, no download needed
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+</html>

@@ -15,7 +15,21 @@ A Chrome extension that uses **AI-powered analysis** to review your food deliver
 - 📈 **Eating Habits**: View patterns like orders per week and most active day
 - 🔌 **Extensible**: Easily add support for new food delivery providers
 
-## 🚀 Supported Platforms
+## � Screenshots
+
+### Extension Popup
+<!-- Add screenshot of the main popup showing analytics here -->
+![Extension Popup](images/popup.png)
+
+### AI Health Insights
+<!-- Add screenshot of AI-generated health insights here -->
+![AI Health Insights](images/ai-insights.png)
+
+### Order Analysis
+<!-- Add screenshot of order analysis in action here -->
+![Order Analysis](images/order-analysis.png)
+
+## �🚀 Supported Platforms
 
 - ✅ DoorDash
 - ✅ Uber Eats
@@ -136,6 +150,14 @@ The extension uses **Transformers.js** to run AI models directly in your browser
 - **First Load**: ~2-3 seconds (model downloads ~250MB, cached by browser)
 - **Subsequent Loads**: Instant (model cached)
 - **Analysis Time**: ~1-2 seconds per AI insight generation
+
+### AI in Action
+
+<!-- Add screenshot showing AI-generated insights (concerns, recommendations, score explanation) -->
+![AI Generated Insights](images/ai-insights.png)
+
+<!-- Add screenshot of settings page (optional Gemini API configuration) -->
+![Settings Page](images/settings-page.png)
 
 ## 🏗️ Architecture
 
