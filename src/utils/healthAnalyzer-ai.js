@@ -15,6 +15,8 @@ class AIHealthAnalyzer {
     this.model = null;
     this.isInitialized = false;
     this.initPromise = null;
+    this.geminiKey = null;
+    this.useGemini = false;
   }
 
   /**
@@ -27,7 +29,17 @@ class AIHealthAnalyzer {
 
     this.initPromise = (async () => {
       try {
-        console.log('Loading AI health analysis model...');
+        // Check if user has provided Gemini API key
+        await this.loadGeminiKey();
+        
+        if (this.geminiKey) {
+          console.log('Using Gemini API for health analysis');
+          this.useGemini = true;
+          this.isInitialized = true;
+          return;
+        }
+        
+        console.log('Loading local AI health analysis model...');
         
         // Use a text generation model for creating insights
         this.model = await pipeline(
@@ -37,7 +49,7 @@ class AIHealthAnalyzer {
         );
         
         this.isInitialized = true;
-        console.log('AI model loaded successfully');
+        console.log('Local AI model loaded successfully');
       } catch (error) {
         console.error('Error loading AI model:', error);
         this.isInitialized = false;
@@ -46,6 +58,19 @@ class AIHealthAnalyzer {
     })();
 
     return this.initPromise;
+  }
+
+  /**
+   * Load Gemini API key from Chrome storage
+   * @returns {Promise<void>}
+   */
+  async loadGeminiKey() {
+    return new Promise((resolve) => {
+      chrome.storage.local.get(['gemini_api_key'], (result) => {
+        this.geminiKey = result.gemini_api_key || null;
+        resolve();
+      });
+    });
   }
 
   /**
@@ -111,11 +136,17 @@ Based on these patterns, identify 2-3 specific health concerns. Consider factors
 
 List your concerns as numbered points:`;
     
-    const concernsResult = await this.model(concernsPrompt, {
-      max_new_tokens: 150,
-      temperature: 0.7,
-      do_sample: true
-    });
+    let concernsResult;
+    if (this.useGemini) {
+      concernsResult = await this.callGemini(concernsPrompt);
+    } else {
+      const result = await this.model(concernsPrompt, {
+        max_new_tokens: 150,
+        temperature: 0.7,
+        do_sample: true
+      });
+      concernsResult = result[0].generated_text;
+    }
     
     // Generate recommendations using AI
     const recsPrompt = `You are a nutrition coach providing personalized recommendations for someone with these food delivery habits:
@@ -135,11 +166,17 @@ Consider suggesting: meal prep strategies, healthier cuisine choices, portion co
 
 List as numbered recommendations:`;
     
-    const recsResult = await this.model(recsPrompt, {
-      max_new_tokens: 180,
-      temperature: 0.7,
-      do_sample: true
-    });
+    let recsResult;
+    if (this.useGemini) {
+      recsResult = await this.callGemini(recsPrompt);
+    } else {
+      const result = await this.model(recsPrompt, {
+        max_new_tokens: 180,
+        temperature: 0.7,
+        do_sample: true
+      });
+      recsResult = result[0].generated_text;
+    }
 
     // Generate overall assessment
     const assessmentPrompt = `As a health and nutrition expert, assess these food delivery habits:
@@ -157,17 +194,61 @@ Provide a health assessment considering:
 
 Give a brief (2-3 sentence) evaluation of whether these habits support or hinder long-term health goals. Be constructive and balanced in your assessment.`;
     
-    const assessmentResult = await this.model(assessmentPrompt, {
-      max_new_tokens: 120,
-      temperature: 0.7,
-      do_sample: true
-    });
+    let assessmentResult;
+    if (this.useGemini) {
+      assessmentResult = await this.callGemini(assessmentPrompt);
+    } else {
+      const result = await this.model(assessmentPrompt, {
+        max_new_tokens: 120,
+        temperature: 0.7,
+        do_sample: true
+      });
+      assessmentResult = result[0].generated_text;
+    }
 
     return {
-      concerns: concernsResult[0].generated_text,
-      recommendations: recsResult[0].generated_text,
-      assessment: assessmentResult[0].generated_text
+      concerns: concernsResult,
+      recommendations: recsResult,
+      assessment: assessmentResult
     };
+  }
+
+  /**
+   * Call Gemini API
+   * @param {string} prompt
+   * @returns {Promise<string>}
+   */
+  async callGemini(prompt) {
+    try {
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${this.geminiKey}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          contents: [{
+            parts: [{
+              text: prompt
+            }]
+          }],
+          generationConfig: {
+            temperature: 0.7,
+            maxOutputTokens: 500
+          }
+        })
+      });
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(`Gemini API error: ${error.error?.message || response.statusText}`);
+      }
+
+      const data = await response.json();
+      return data.candidates[0].content.parts[0].text;
+    } catch (error) {
+      console.error('Gemini API call failed:', error);
+      throw error;
+    }
   }
 
   /**
@@ -260,7 +341,7 @@ Give a brief (2-3 sentence) evaluation of whether these habits support or hinder
       concerns: concerns.length > 0 ? concerns : ['Your ordering habits look balanced!'],
       recommendations: recommendations.length > 0 ? recommendations.slice(0, 3) : ['Keep up the good work!'],
       generatedAt: new Date().toISOString(),
-      method: 'ai-generated',
+      method: this.useGemini ? 'gemini-generated' : 'ai-generated',
       metrics: {
         cuisineCount,
         ordersPerWeek: ordersPerWeek.toFixed(1),
